@@ -1,0 +1,29 @@
+# Vivado project and generated output (keep only source files in the repo)
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+.Xil/
+*.jou
+*.str
+*.backup.jou
+*.backup.log
+vivado*.log
+webtalk*
+xsim.dir/
+*.wdb
+*.pb
+
+# Simulation output from other simulators
+*.vcd
+*.vvp
+work/
+transcript
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

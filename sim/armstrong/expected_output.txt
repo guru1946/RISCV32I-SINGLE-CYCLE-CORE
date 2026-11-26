@@ -1,0 +1,17 @@
+==== Armstrong number check: 10 numbers ====
+n =    7  ->  Armstrong number
+n =   10  ->  not an Armstrong number
+n =  153  ->  Armstrong number
+n =  154  ->  not an Armstrong number
+n =  370  ->  Armstrong number
+n =  371  ->  Armstrong number
+n =  407  ->  Armstrong number
+n = 1634  ->  Armstrong number
+n = 9474  ->  Armstrong number
+n = 9475  ->  not an Armstrong number
+count of Armstrong numbers = 7
+==== reached 'end' after 22279 clock cycles ====
+PASS all 10 results are correct
+PASS count = 7
+--------------------------------------------
+ARMSTRONG TEST PASSED

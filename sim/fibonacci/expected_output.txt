@@ -1,0 +1,28 @@
+==== Fibonacci: first 20 terms ====
+F(0) = 0    (stored at address 0)
+F(1) = 1    (stored at address 4)
+F(2) = 1    (stored at address 8)
+F(3) = 2    (stored at address 12)
+F(4) = 3    (stored at address 16)
+F(5) = 5    (stored at address 20)
+F(6) = 8    (stored at address 24)
+F(7) = 13    (stored at address 28)
+F(8) = 21    (stored at address 32)
+F(9) = 34    (stored at address 36)
+F(10) = 55    (stored at address 40)
+F(11) = 89    (stored at address 44)
+F(12) = 144    (stored at address 48)
+F(13) = 233    (stored at address 52)
+F(14) = 377    (stored at address 56)
+F(15) = 610    (stored at address 60)
+F(16) = 987    (stored at address 64)
+F(17) = 1597    (stored at address 68)
+F(18) = 2584    (stored at address 72)
+F(19) = 4181    (stored at address 76)
+==== reached 'end' after 145 clock cycles ====
+PASS all 20 terms in data memory are correct
+PASS x6 (F(19) read back with lw) = 4181
+PASS x1 (F(20)) = 6765
+PASS x2 (F(21)) = 10946
+--------------------------------------------
+FIBONACCI TEST PASSED
