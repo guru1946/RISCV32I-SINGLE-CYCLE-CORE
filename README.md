@@ -87,22 +87,20 @@ cases passed.
 ## Synthesis results
 
 Vivado, target device Zynq-7010 (`xc7z010iclg225-1L`), clock constraint 10 ns
-(`constraints/core.xdc`).
+(`constraints/core.xdc`), synthesized with the Fibonacci program (`sim/fibonacci/program.mem`)
+loaded in the instruction memory.
 
 | Metric | Value |
 | --- | --- |
-| Slice LUTs | 1,254 of 17,600 (7.1%) |
-| Slice registers | 32 (the PC) |
+| Slice LUTs | 463 of 17,600 (2.6%) |
+| Slice registers | 36 of 35,200 (0.1%) |
 | F7 / F8 muxes | 64 / 32 |
 | Register file and data memory | Mapped to distributed (LUT) RAM |
-| Setup WNS at 10 ns | -3.915 ns |
-| Estimated maximum frequency | about 72 MHz |
-| Hold | met (WHS +0.419 ns) |
 
-These are post-synthesis estimates and do not include routing delay. The LUT count depends
-slightly on the program stored in the instruction memory. The critical path is the full
-single-cycle path: PC, instruction memory, register file, ALU, data memory and write-back
-to the register file.
+**The results depend on the program.** The instruction memory is a ROM whose contents are
+fixed at synthesis time, so Vivado removes any logic the loaded program can never use, such as
+ALU operations, instruction types and registers it never touches. A program that uses more of
+the instruction set gives higher utilization.
 
 ## Roadmap
 
