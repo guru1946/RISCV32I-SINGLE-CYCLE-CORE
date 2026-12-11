@@ -78,83 +78,11 @@ The branch comparator outputs a single bit, `bout`, which is true when the condi
 by funct3 holds. The control unit takes a branch only when the instruction is a branch **and**
 `bout` is 1.
 
-## Test programs
+## Simulation
 
-Each folder in `sim/` holds a program (`program.mem`, one 32-bit instruction per line in hex,
-with the assembly as a comment), a self-checking testbench for the whole design, and the console
-output a correct design produces (`expected_output.txt`).
-
-### Fibonacci (`sim/fibonacci`)
-
-Computes the first 20 Fibonacci numbers and stores F(i) in data memory at byte address `4*i`,
-then reads F(19) back with `lw`.
-
-- Expected: `0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181`
-- Reaches the end of the program after **145 clock cycles**
-- Instructions used: `addi`, `add`, `sw`, `lw`, `bne`, `jal`
-
-### Armstrong number check (`sim/armstrong`)
-
-An Armstrong number equals the sum of its digits, each raised to the power of the number of
-digits (153 = 1³ + 5³ + 3³). The program checks 10 numbers using a subroutine called with
-`jal` and returning with `jalr`. RV32I has no multiply or divide instructions, so the program
-divides by 10 with repeated subtraction and multiplies with shift-and-add.
-
-| Number | Result |
-| --- | --- |
-| 7, 153, 370, 371, 407, 1634, 9474 | Armstrong |
-| 10, 154, 9475 | not Armstrong |
-
-- Memory layout: inputs at addresses 0 to 36, results (1 or 0) at 64 to 100, count (7) at 128
-- Reaches the end of the program after **22,279 clock cycles**
-- Instructions used: `addi`, `add`, `sub`, `andi`, `slli`, `srli`, `sltiu`, `lui`, `lw`, `sw`,
-  `beq`, `bne`, `bltu`, `jal`, `jalr`
-
-Both testbenches check every result in data memory, the final register values, and that the
-cycle count matches the number of instructions executed (one instruction per cycle).
-
-### ALU unit test (`sim/unit`)
-
-`tb_RISC_ALU.v` tests the ALU on its own: all 10 operations, including signed vs unsigned
-comparisons, shift amounts and overflow cases, 39 checks in total. It needs only
-`rtl/RISC_ALU.v` and prints `ALL 39 TESTS PASSED` when the ALU is correct.
-
-```bash
-cd sim/unit
-iverilog -g2005 -o alu.vvp ../../rtl/RISC_ALU.v tb_RISC_ALU.v
-vvp alu.vvp
-```
-
-### Testbench requirements
-
-The testbenches look inside the design, so `main_module` must have:
-
-- ports `clk`, `pc_reset` (active high) and `debug_pc[31:0]`
-- the register file instantiated as `A5` (array `regs`) and the data memory as `A8` (array `data_memory`)
-- the wires `mem_write`, `alu_out` and `rs2_data`
-- an instruction memory that loads the file `program.mem`
-
-## Running a simulation
-
-### Vivado
-
-1. Add all files in `rtl/` as design sources.
-2. Add the `program.mem` of **one** program as a design source. Both programs use the same
-   file name, so add only one at a time.
-3. Add the matching testbench (`tb_fibonacci.v` or `tb_armstrong.v`) as a simulation source and
-   set it as the simulation top.
-4. Settings > Simulation > Simulation tab: set `xsim.simulate.runtime` to `-all`.
-5. Run Behavioral Simulation and compare the Tcl Console with `expected_output.txt`.
-
-### Icarus Verilog
-
-```bash
-cd sim/fibonacci
-iverilog -g2005 -o sim.vvp ../../rtl/*.v tb_fibonacci.v
-vvp sim.vvp
-```
-
-Run from inside the program folder, so the simulator finds `program.mem`.
+The complete design was simulated with two test programs, a Fibonacci sequence and an
+Armstrong number check, and the ALU was tested on its own with a unit testbench. All test
+cases passed.
 
 ## Synthesis results
 
